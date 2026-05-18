@@ -1,0 +1,39 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/**
+ * AOT Patcher CLI entry point.
+ *
+ * Called by composer aot:rector script after Rector transforms vendor code.
+ * Generates patches and applies them back to vendor/.
+ *
+ * Usage: vendor/bin/aot-patch
+ */
+
+// Find the autoloader - try package first, then project
+$autoloadPaths = [
+    __DIR__ . '/../vendor/autoload.php',
+    __DIR__ . '/../../../autoload.php',
+    __DIR__ . '/../../../../vendor/autoload.php',
+];
+
+$autoloaded = false;
+foreach ($autoloadPaths as $path) {
+    if (file_exists($path)) {
+        require $path;
+        $autoloaded = true;
+        break;
+    }
+}
+
+if (!$autoloaded) {
+    fwrite(STDERR, "ERROR: Cannot find Composer autoload.php\n");
+    exit(1);
+}
+
+use Aot\Rector\Patcher;
+
+Patcher::run();
+echo "\n✅ AOT patching complete.\n";

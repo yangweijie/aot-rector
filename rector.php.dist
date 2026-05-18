@@ -1,0 +1,45 @@
+<?php
+
+declare(strict_types=1);
+
+use Aot\Rector\AotSetList;
+use Rector\Config\RectorConfig;
+
+/**
+ * Rector configuration for AOT Compiler compatibility.
+ *
+ * Copy this file to your project root as rector.php and adjust as needed.
+ */
+return RectorConfig::configure()
+    ->withPaths([
+        __DIR__ . '/vendor',
+    ])
+    ->withSets([
+        AotSetList::AOT_COMPAT,
+    ])
+    ->withRootFiles()
+    ->withImportNames()
+    ->withSkip([
+        // Skip test files and binary files
+        '*/Tests/*',
+        '*/tests/*',
+        '*/Test/*',
+        '*/test/*',
+        '*/vendor/bin/*',
+        // Skip vendor autoload files (they're dynamically generated)
+        '*/vendor/autoload.php',
+        '*/vendor/composer/*',
+        // Skip Rector itself (circular dependency on nested vendor/)
+        'vendor/rector/**',
+        // Skip vendor files Rector's parser can't handle (adjust per project)
+        'vendor/symfony/polyfill-*/**',
+        'vendor/symfony/var-dumper/**',
+        // Skip non-PHP files
+        '*.json',
+        '*.yml',
+        '*.yaml',
+        '*.xml',
+        '*.neon',
+        '*.md',
+        '*.dist',
+    ]);

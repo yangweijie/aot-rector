@@ -1,0 +1,52 @@
+{
+    "name": "yangweijie/aot-rector",
+    "description": "Rector rules for transforming PHP code to be compatible with Swoole AOT Compiler",
+    "type": "rector-extension",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.1",
+        "rector/rector": "^2.0"
+    },
+    "require-dev": {
+        "pestphp/pest": "^3.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Aot\\Rector\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Aot\\Rector\\Tests\\": "tests/"
+        }
+    },
+    "bin": [
+        "bin/aot-patch"
+    ],
+    "extra": {
+        "rector-sets": {
+            "Aot\\Rector\\AotSetList": "AOT_COMPAT"
+        },
+        "aot": {
+            "patches-dir": "patches",
+            "output-dir": "@aot"
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/pest",
+        "test:coverage": "vendor/bin/pest --coverage",
+        "aot:rector": [
+            "vendor/bin/rector process vendor/ --config rector.php",
+            "@aot:patch"
+        ],
+        "aot:rector-dry": "vendor/bin/rector process vendor/ --config rector.php --dry-run || true",
+        "aot:patch": "vendor/bin/aot-patch"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "rector/rector": true
+        }
+    }
+}
